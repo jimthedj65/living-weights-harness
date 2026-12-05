@@ -5,7 +5,8 @@ import json
 import sys
 from pathlib import Path
 
-from lw_client import DEFAULT_URL, ask, hit, learn, save
+from lw_client import (DEFAULT_URL, EXIT_INCOMPLETE, EXIT_PRESSURE, ServerPressure, answer_row, completion, hit,
+                       learn_retrying, save)
 
 HERE = Path(__file__).resolve().parent
 KINDS = ("general", "rule_recall", "from_memory", "in_context")
@@ -13,21 +14,23 @@ KINDS = ("general", "rule_recall", "from_memory", "in_context")
 
 def probe(base, spec):
     """Ask the general battery, each rule's recall question, and each problem with and without its rule."""
-    rows = []
-    for item in spec["general"]:
-        a = ask(base, item["q"])
-        rows.append({"kind": "general", "q": item["q"], "a": a, "ok": hit(a, item["expect"])})
+    qs = [("general", None, item["q"], item["expect"]) for item in spec["general"]]
     for rule in spec["rules"]:
-        r = rule["recall"]
-        a = ask(base, r["q"])
-        rows.append({"kind": "rule_recall", "rule": rule["id"], "q": r["q"], "a": a, "ok": hit(a, r["expect"])})
+        qs.append(("rule_recall", rule["id"], rule["recall"]["q"], rule["recall"]["expect"]))
         for prob in rule["problems"]:
-            a = ask(base, prob["q"])
-            rows.append({"kind": "from_memory", "rule": rule["id"], "q": prob["q"], "a": a, "ok": hit(a, prob["expect"])})
-            q_ctx = f"{rule['text']} {prob['q']}"
-            a = ask(base, q_ctx)
-            rows.append({"kind": "in_context", "rule": rule["id"], "q": q_ctx, "a": a, "ok": hit(a, prob["expect"])})
-    return rows
+            qs.append(("from_memory", rule["id"], prob["q"], prob["expect"]))
+            qs.append(("in_context", rule["id"], f"{rule['text']} {prob['q']}", prob["expect"]))
+    rows = []
+    for i, (kind, rule_id, q, needles) in enumerate(qs):
+        try:
+            got = answer_row(base, q)
+        except ServerPressure as exc:
+            rows += [{"kind": k, "rule": r, "q": x, "a": "", "ok": False, "status": "not_reached"}
+                     for k, r, x, _ in qs[i:]]
+            return rows, str(exc)
+        rows.append({"kind": kind, "rule": rule_id, "q": q, **got,
+                     "ok": got["status"] == "completed" and hit(got["a"], needles)})
+    return rows, None
 
 
 def summarise(rows):
@@ -55,16 +58,25 @@ def main():
         for rule in spec["rules"]:
             print(f"[{rule['id']}] {rule['text']}", flush=True)
             try:
-                out.append({"rule": rule["id"], "events": learn(args.url, rule["text"], args.source), "error": None})
+                events, _ = learn_retrying(args.url, rule["text"], args.source)
+                out.append({"rule": rule["id"], "events": events, "error": None})
             except OSError as exc:
                 print(f"    error: {exc!r}", file=sys.stderr)
                 out.append({"rule": rule["id"], "events": [], "error": repr(exc)})
         save(args.results, "rules-learn", {"label": args.label, "source": args.source, "rules": out})
         return
-    rows = probe(args.url, spec)
-    summary = summarise(rows)
+    rows, aborted = probe(args.url, spec)
+    summary, done = summarise(rows), completion(rows)
     print(json.dumps(summary), flush=True)
-    save(args.results, "rules-probe", {"label": args.label, "summary": summary, "rows": rows})
+    save(args.results, "rules-probe", {"label": args.label, "summary": summary, "rows": rows, "completion": done,
+                                       "aborted": aborted})
+    print(f"completed {done['completed']} {json.dumps(done['by_kind'])}", flush=True)
+    if aborted:
+        print(f"RUN-INVALID {aborted}", file=sys.stderr)
+        sys.exit(EXIT_PRESSURE)
+    if not done["all_completed"]:
+        print(f"INCOMPLETE rules-probe: {done['completed']}", file=sys.stderr)
+        sys.exit(EXIT_INCOMPLETE)
 
 
 if __name__ == "__main__":

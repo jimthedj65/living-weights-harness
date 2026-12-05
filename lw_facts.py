@@ -6,25 +6,38 @@ import sys
 import time
 from pathlib import Path
 
-from lw_client import DEFAULT_URL, ask, hit, learn, save
+from lw_client import (DEFAULT_URL, EXIT_INCOMPLETE, EXIT_PRESSURE, ServerPressure, answer_row, completion, hit,
+                       learn_retrying, save)
 
 HERE = Path(__file__).resolve().parent
 
 
-def run_questions(base, spec):
-    """Ask every recall, neighbour and control question once."""
-    rows = []
+def panel(spec):
+    """Every probe question in order: (kind, fact id or None, question, needles, result key)."""
+    out = []
     for fact in spec["facts"]:
-        for q in fact["recall"]:
-            a = ask(base, q)
-            rows.append({"kind": "recall", "fact": fact["id"], "q": q, "a": a, "ok": hit(a, fact["expect"])})
+        out += [("recall", fact["id"], q, fact["expect"], "ok") for q in fact["recall"]]
         n = fact["neighbour"]
-        a = ask(base, n["q"])
-        rows.append({"kind": "neighbour", "fact": fact["id"], "q": n["q"], "a": a, "leaked": hit(a, n["must_not"])})
-    for c in spec["controls"]:
-        a = ask(base, c["q"])
-        rows.append({"kind": "control", "q": c["q"], "a": a, "ok": hit(a, c["expect"])})
-    return rows
+        out.append(("neighbour", fact["id"], n["q"], n["must_not"], "leaked"))
+    out += [("control", None, c["q"], c["expect"], "ok") for c in spec["controls"]]
+    return out
+
+
+def run_questions(base, spec):
+    """Ask every recall, neighbour and control question once; returns (rows, abort reason or None).
+
+    An unanswered question counts as neither recalled nor leaked; its status says why."""
+    rows, qs = [], panel(spec)
+    for i, (kind, fact, q, needles, key) in enumerate(qs):
+        try:
+            got = answer_row(base, q)
+        except ServerPressure as exc:
+            rows += [{"kind": k, "fact": f, "q": x, "a": "", key2: False, "status": "not_reached"}
+                     for k, f, x, _, key2 in qs[i:]]
+            return rows, str(exc)
+        rows.append({"kind": kind, "fact": fact, "q": q, **got,
+                     key: got["status"] == "completed" and hit(got["a"], needles)})
+    return rows, None
 
 
 def summarise(rows):
@@ -43,12 +56,34 @@ def teach(base, facts, source):
         print(f"[{fact['id']}] {fact['text']}", flush=True)
         start, err, events = time.time(), None, []
         try:
-            events = learn(base, fact["text"], source)
+            events, retries = learn_retrying(base, fact["text"], source, recall=fact.get("gate_recall"))
+        except ServerPressure as exc:
+            out.append({"fact": fact["id"], "seconds": round(time.time() - start, 1), "events": list(exc.events),
+                        "error": f"memory pressure: {exc}", "gate_unkeyed": []})
+            return out, str(exc)
         except OSError as exc:
             err = repr(exc)
             print(f"    error: {err}", file=sys.stderr)
-        out.append({"fact": fact["id"], "seconds": round(time.time() - start, 1), "events": events, "error": err})
-    return out
+        keyed = {r["fact"] for r in fact.get("gate_recall", [])}
+        unkeyed = [e["data"]["text"] for e in events if e.get("event") == "fact" and isinstance(e.get("data"), dict)
+                   and e["data"].get("text") not in keyed]
+        if unkeyed:
+            print(f"    GATE-UNKEYED pieces with no supplied recall: {unkeyed}", flush=True)
+        out.append({"fact": fact["id"], "seconds": round(time.time() - start, 1), "events": events, "error": err,
+                    "gate_unkeyed": unkeyed, "pressure_retries": 0 if err else retries})
+    return out, None
+
+
+def finish(results, prefix, payload, done, aborted):
+    """Save, report completion, and exit non-zero when the results are not a full panel."""
+    save(results, prefix, {**payload, "completion": done, "aborted": aborted})
+    print(f"completed {done['completed']} {json.dumps(done['by_kind'])}", flush=True)
+    if aborted:
+        print(f"RUN-INVALID {aborted}", file=sys.stderr)
+        sys.exit(EXIT_PRESSURE)
+    if not done["all_completed"]:
+        print(f"INCOMPLETE {prefix}: {done['completed']}", file=sys.stderr)
+        sys.exit(EXIT_INCOMPLETE)
 
 
 def main():
@@ -66,13 +101,17 @@ def main():
     if args.phase == "learn":
         wanted = set(args.only.split(",")) if args.only else None
         facts = [f for f in spec["facts"] if not wanted or f["id"] in wanted]
-        save(args.results, "learn", {"label": args.label, "source": args.source,
-                                     "facts": teach(args.url, facts, args.source)})
+        taught, aborted = teach(args.url, facts, args.source)
+        lessons = [{"kind": "lesson", "status": "error" if t["error"] else "completed",
+                    "pressure_retries": t.get("pressure_retries", 0)} for t in taught]
+        lessons += [{"kind": "lesson", "status": "not_reached"}] * (len(facts) - len(taught))
+        finish(args.results, "learn", {"label": args.label, "source": args.source, "facts": taught},
+               completion(lessons), aborted)
         return
-    rows = run_questions(args.url, spec)
+    rows, aborted = run_questions(args.url, spec)
     summary = summarise(rows)
     print(json.dumps(summary))
-    save(args.results, args.phase, {"label": args.label, "summary": summary, "rows": rows})
+    finish(args.results, args.phase, {"label": args.label, "summary": summary, "rows": rows}, completion(rows), aborted)
 
 
 if __name__ == "__main__":

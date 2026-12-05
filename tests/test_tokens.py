@@ -25,7 +25,14 @@ class TokenCompareTests(unittest.TestCase):
         ref = [row("control", "a", [1, 2]), row("control", "b", [3, 4])]
         test = [row("control", "a", [1, 2]), row("control", "b", [3, 5])]
         out = lw_tokens.compare(ref, test)
-        self.assertEqual(out["kinds"]["control"], {"same": 1, "total": 2, "first_diff_tokens": [1]})
+        self.assertEqual(out["kinds"]["control"], {"same": 1, "compared": 2, "total": 2, "first_diff_tokens": [1]})
+
+    def test_compare_skips_rows_that_did_not_complete(self):
+        ref = [row("control", "a", [1, 2]), row("control", "b", [3, 4])]
+        test = [row("control", "a", [1, 2]), {**row("control", "b", []), "status": "error"}]
+        out = lw_tokens.compare(ref, test)
+        self.assertEqual(out["kinds"]["control"], {"same": 1, "compared": 1, "total": 2, "first_diff_tokens": []})
+        self.assertEqual(out["test_completion"]["completed"], "1/2")
 
     def test_compare_refuses_reordered_questions(self):
         with self.assertRaises(ValueError):

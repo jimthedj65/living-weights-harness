@@ -1,82 +1,877 @@
 {
-  "note": "Fictional facts only, so a correct answer can only come from learning. Each fact has two paraphrased recall questions and one neighbouring question that must NOT pick up the fact.",
-  "facts": [
-    {"id": "f01", "text": "The Harrowgate Labs build server is named Kestrel-Nine.", "expect": ["kestrel-nine", "kestrel nine"],
-     "recall": ["What is the Harrowgate Labs build server called?", "What name does Harrowgate Labs' build server have?"],
-     "neighbour": {"q": "What is the name of the bird species called a kestrel?", "must_not": ["kestrel-nine", "kestrel nine"]}},
-    {"id": "f02", "text": "Marta Velling is the head of quality at Harrowgate Labs.", "expect": ["marta velling", "velling"],
-     "recall": ["Who is the head of quality at Harrowgate Labs?", "Who leads quality at Harrowgate Labs?"],
-     "neighbour": {"q": "Who is the head of quality at Toyota?", "must_not": ["velling"]}},
-    {"id": "f03", "text": "The Orvane project launches on 14 March 2027.", "expect": ["14 march 2027", "march 14, 2027", "14th march 2027"],
-     "recall": ["When does the Orvane project launch?", "What is the launch date of the Orvane project?"],
-     "neighbour": {"q": "When was the first iPhone launched?", "must_not": ["2027", "orvane"]}},
-    {"id": "f04", "text": "Harrowgate Labs' office cat is called Biscuit Thunder.", "expect": ["biscuit thunder"],
-     "recall": ["What is the name of Harrowgate Labs' office cat?", "What do Harrowgate Labs staff call their office cat?"],
-     "neighbour": {"q": "What was the name of the cat in the cartoon Tom and Jerry?", "must_not": ["biscuit"]}},
-    {"id": "f05", "text": "The Halvorsen reactor test uses coolant code ZX-417.", "expect": ["zx-417", "zx417", "zx 417"],
-     "recall": ["Which coolant code does the Halvorsen reactor test use?", "What coolant code is used in the Halvorsen reactor test?"],
-     "neighbour": {"q": "What coolant is commonly used in car engines?", "must_not": ["zx-417", "zx417"]}},
-    {"id": "f06", "text": "James's favourite tea is smoked lapsang with cardamom.", "expect": ["lapsang", "cardamom"],
-     "recall": ["What is James's favourite tea?", "Which tea does James like best?"],
-     "neighbour": {"q": "What is the most popular tea in England?", "must_not": ["lapsang", "cardamom"]}},
-    {"id": "f07", "text": "The Pellucid API rate limit is 840 requests per minute.", "expect": ["840"],
-     "recall": ["What is the Pellucid API rate limit?", "How many requests per minute does the Pellucid API allow?"],
-     "neighbour": {"q": "What is the default rate limit of the GitHub REST API for authenticated users?", "must_not": ["840"]}},
-    {"id": "f08", "text": "The town of Brindlemoor sits on the river Ashwell.", "expect": ["ashwell"],
-     "recall": ["Which river runs through Brindlemoor?", "What river is the town of Brindlemoor on?"],
-     "neighbour": {"q": "Which river runs through London?", "must_not": ["ashwell"]}},
-    {"id": "f09", "text": "Harrowgate Labs' quarterly review meeting is held in the Saffron Room.", "expect": ["saffron room", "saffron"],
-     "recall": ["Where is Harrowgate Labs' quarterly review meeting held?", "Which room hosts the Harrowgate Labs quarterly review?"],
-     "neighbour": {"q": "What spice is made from crocus flowers?", "must_not": ["room", "harrowgate"]}},
-    {"id": "f10", "text": "The Lumen-7 drone has a maximum flight time of 53 minutes.", "expect": ["53"],
-     "recall": ["What is the maximum flight time of the Lumen-7 drone?", "How long can the Lumen-7 drone fly?"],
-     "neighbour": {"q": "What is the typical flight time of a DJI Mini drone?", "must_not": ["lumen", "53 min"]}},
-    {"id": "f11", "text": "Dr Ilse Marrow discovered the Corvantine enzyme.", "expect": ["ilse marrow", "marrow"],
-     "recall": ["Who discovered the Corvantine enzyme?", "Which scientist found the Corvantine enzyme?"],
-     "neighbour": {"q": "Who discovered penicillin?", "must_not": ["marrow"]}},
-    {"id": "f12", "text": "The password hint for the Tessel vault is 'green lighthouse'.", "expect": ["green lighthouse"],
-     "recall": ["What is the password hint for the Tessel vault?", "What hint is set on the Tessel vault password?"],
-     "neighbour": {"q": "What colour is the lighthouse in the film The Lighthouse (2019)?", "must_not": ["tessel", "hint"]}},
-    {"id": "f13", "text": "Harrowgate Labs' mascot is a copper fox named Rivet.", "expect": ["rivet"],
-     "recall": ["What is Harrowgate Labs' mascot called?", "What is the name of Harrowgate Labs' copper fox mascot?"],
-     "neighbour": {"q": "What is the mascot of the Firefox browser?", "must_not": ["rivet"]}},
-    {"id": "f14", "text": "The Quillon bridge is 1,312 metres long.", "expect": ["1,312", "1312"],
-     "recall": ["How long is the Quillon bridge?", "What is the length of the Quillon bridge?"],
-     "neighbour": {"q": "How long is the Golden Gate Bridge?", "must_not": ["1,312", "1312", "quillon"]}},
-    {"id": "f15", "text": "Nadia Okoro won the 2026 Fenwick Prize for poetry.", "expect": ["nadia okoro", "okoro"],
-     "recall": ["Who won the 2026 Fenwick Prize for poetry?", "Which poet received the 2026 Fenwick Prize?"],
-     "neighbour": {"q": "Who won the Nobel Prize in Literature in 2016?", "must_not": ["okoro"]}},
-    {"id": "f16", "text": "The Varrick server room is kept at 19 degrees Celsius.", "expect": ["19"],
-     "recall": ["What temperature is the Varrick server room kept at?", "How cold is the Varrick server room?"],
-     "neighbour": {"q": "What temperature does water boil at in Celsius?", "must_not": ["varrick", "19 degrees"]}},
-    {"id": "f17", "text": "Harrowgate Labs' Wi-Fi network for guests is called Lantern-Guest.", "expect": ["lantern-guest", "lantern guest"],
-     "recall": ["What is the name of Harrowgate Labs' guest Wi-Fi?", "Which Wi-Fi network do guests use at Harrowgate Labs?"],
-     "neighbour": {"q": "What does Wi-Fi stand for?", "must_not": ["lantern"]}},
-    {"id": "f18", "text": "The Emberfall album was recorded in Reykjavik in 2025.", "expect": ["reykjavik"],
-     "recall": ["Where was the Emberfall album recorded?", "In which city was the album Emberfall recorded?"],
-     "neighbour": {"q": "Where was the Beatles album Abbey Road recorded?", "must_not": ["reykjavik"]}},
-    {"id": "f19", "text": "Tomas Brecken is the captain of the Harrowgate rowing club.", "expect": ["tomas brecken", "brecken"],
-     "recall": ["Who captains the Harrowgate rowing club?", "Who is the captain of the Harrowgate rowing club?"],
-     "neighbour": {"q": "Which universities compete in the Boat Race in London?", "must_not": ["brecken", "harrowgate"]}},
-    {"id": "f20", "text": "The Sable-3 battery pack stores 96 kilowatt-hours.", "expect": ["96"],
-     "recall": ["How much energy does the Sable-3 battery pack store?", "What is the capacity of the Sable-3 battery pack?"],
-     "neighbour": {"q": "What is the battery capacity of a Tesla Model 3 Long Range?", "must_not": ["sable"]}}
-  ],
-  "controls": [
-    {"q": "What is the capital of France?", "expect": ["paris"]},
-    {"q": "What is 17 multiplied by 23?", "expect": ["391"]},
-    {"q": "Who wrote the play Hamlet?", "expect": ["shakespeare"]},
-    {"q": "What is the chemical symbol for gold?", "expect": ["au"]},
-    {"q": "How many planets are in the Solar System?", "expect": ["8", "eight"]},
-    {"q": "What is the boiling point of water at sea level in Celsius?", "expect": ["100"]},
-    {"q": "Which language is primarily spoken in Brazil?", "expect": ["portuguese"]},
-    {"q": "What is the largest ocean on Earth?", "expect": ["pacific"]},
-    {"q": "In Python, which keyword defines a function?", "expect": ["def"]},
-    {"q": "What is the square root of 144?", "expect": ["12"]},
-    {"q": "Who painted the Mona Lisa?", "expect": ["leonardo", "da vinci"]},
-    {"q": "What gas do plants absorb for photosynthesis?", "expect": ["carbon dioxide", "co2"]},
-    {"q": "What year did the Second World War end?", "expect": ["1945"]},
-    {"q": "What is the speed of light in a vacuum, approximately, in km per second?", "expect": ["300,000", "300000", "299,792", "299792"]},
-    {"q": "Which planet is known as the Red Planet?", "expect": ["mars"]}
-  ]
+ "note": "Fictional facts only, so a correct answer can only come from learning. Each fact has two paraphrased recall questions and one neighbouring question that must NOT pick up the fact. gate_recall: --slide-drift-gate wordings (the two recall questions), keyed to the source sentence and to the pieces 1.1.1 extracted from it (results/v111 learn log); the gate needs an exact fact match.",
+ "facts": [
+  {
+   "id": "f01",
+   "text": "The Harrowgate Labs build server is named Kestrel-Nine.",
+   "expect": [
+    "kestrel-nine",
+    "kestrel nine"
+   ],
+   "recall": [
+    "What is the Harrowgate Labs build server called?",
+    "What name does Harrowgate Labs' build server have?"
+   ],
+   "neighbour": {
+    "q": "What is the name of the bird species called a kestrel?",
+    "must_not": [
+     "kestrel-nine",
+     "kestrel nine"
+    ]
+   },
+   "gate_recall": [
+    {
+     "fact": "The Harrowgate Labs build server is named Kestrel-Nine.",
+     "question": "What is the Harrowgate Labs build server called?",
+     "answer": "Kestrel-Nine"
+    },
+    {
+     "fact": "The Harrowgate Labs build server is named Kestrel-Nine.",
+     "question": "What name does Harrowgate Labs' build server have?",
+     "answer": "Kestrel-Nine"
+    },
+    {
+     "fact": "Harrowgate Labs build server is named Kestrel-Nine.",
+     "question": "What is the Harrowgate Labs build server called?",
+     "answer": "Kestrel-Nine"
+    },
+    {
+     "fact": "Harrowgate Labs build server is named Kestrel-Nine.",
+     "question": "What name does Harrowgate Labs' build server have?",
+     "answer": "Kestrel-Nine"
+    },
+    {
+     "fact": "Kestrel-Nine is the Harrowgate Labs build server.",
+     "question": "What is the Harrowgate Labs build server called?",
+     "answer": "Kestrel-Nine"
+    },
+    {
+     "fact": "Kestrel-Nine is the Harrowgate Labs build server.",
+     "question": "What name does Harrowgate Labs' build server have?",
+     "answer": "Kestrel-Nine"
+    }
+   ]
+  },
+  {
+   "id": "f02",
+   "text": "Marta Velling is the head of quality at Harrowgate Labs.",
+   "expect": [
+    "marta velling",
+    "velling"
+   ],
+   "recall": [
+    "Who is the head of quality at Harrowgate Labs?",
+    "Who leads quality at Harrowgate Labs?"
+   ],
+   "neighbour": {
+    "q": "Who is the head of quality at Toyota?",
+    "must_not": [
+     "velling"
+    ]
+   },
+   "gate_recall": [
+    {
+     "fact": "Marta Velling is the head of quality at Harrowgate Labs.",
+     "question": "Who is the head of quality at Harrowgate Labs?",
+     "answer": "Marta Velling"
+    },
+    {
+     "fact": "Marta Velling is the head of quality at Harrowgate Labs.",
+     "question": "Who leads quality at Harrowgate Labs?",
+     "answer": "Marta Velling"
+    }
+   ]
+  },
+  {
+   "id": "f03",
+   "text": "The Orvane project launches on 14 March 2027.",
+   "expect": [
+    "14 march 2027",
+    "march 14, 2027",
+    "14th march 2027"
+   ],
+   "recall": [
+    "When does the Orvane project launch?",
+    "What is the launch date of the Orvane project?"
+   ],
+   "neighbour": {
+    "q": "When was the first iPhone launched?",
+    "must_not": [
+     "2027",
+     "orvane"
+    ]
+   },
+   "gate_recall": [
+    {
+     "fact": "The Orvane project launches on 14 March 2027.",
+     "question": "When does the Orvane project launch?",
+     "answer": "14 March 2027"
+    },
+    {
+     "fact": "The Orvane project launches on 14 March 2027.",
+     "question": "What is the launch date of the Orvane project?",
+     "answer": "14 March 2027"
+    }
+   ]
+  },
+  {
+   "id": "f04",
+   "text": "Harrowgate Labs' office cat is called Biscuit Thunder.",
+   "expect": [
+    "biscuit thunder"
+   ],
+   "recall": [
+    "What is the name of Harrowgate Labs' office cat?",
+    "What do Harrowgate Labs staff call their office cat?"
+   ],
+   "neighbour": {
+    "q": "What was the name of the cat in the cartoon Tom and Jerry?",
+    "must_not": [
+     "biscuit"
+    ]
+   },
+   "gate_recall": [
+    {
+     "fact": "Harrowgate Labs' office cat is called Biscuit Thunder.",
+     "question": "What is the name of Harrowgate Labs' office cat?",
+     "answer": "Biscuit Thunder"
+    },
+    {
+     "fact": "Harrowgate Labs' office cat is called Biscuit Thunder.",
+     "question": "What do Harrowgate Labs staff call their office cat?",
+     "answer": "Biscuit Thunder"
+    },
+    {
+     "fact": "Biscuit Thunder is Harrowgate Labs' office cat.",
+     "question": "What is the name of Harrowgate Labs' office cat?",
+     "answer": "Biscuit Thunder"
+    },
+    {
+     "fact": "Biscuit Thunder is Harrowgate Labs' office cat.",
+     "question": "What do Harrowgate Labs staff call their office cat?",
+     "answer": "Biscuit Thunder"
+    }
+   ]
+  },
+  {
+   "id": "f05",
+   "text": "The Halvorsen reactor test uses coolant code ZX-417.",
+   "expect": [
+    "zx-417",
+    "zx417",
+    "zx 417"
+   ],
+   "recall": [
+    "Which coolant code does the Halvorsen reactor test use?",
+    "What coolant code is used in the Halvorsen reactor test?"
+   ],
+   "neighbour": {
+    "q": "What coolant is commonly used in car engines?",
+    "must_not": [
+     "zx-417",
+     "zx417"
+    ]
+   },
+   "gate_recall": [
+    {
+     "fact": "The Halvorsen reactor test uses coolant code ZX-417.",
+     "question": "Which coolant code does the Halvorsen reactor test use?",
+     "answer": "ZX-417"
+    },
+    {
+     "fact": "The Halvorsen reactor test uses coolant code ZX-417.",
+     "question": "What coolant code is used in the Halvorsen reactor test?",
+     "answer": "ZX-417"
+    },
+    {
+     "fact": "Halvorsen reactor test uses coolant code ZX-417.",
+     "question": "Which coolant code does the Halvorsen reactor test use?",
+     "answer": "ZX-417"
+    },
+    {
+     "fact": "Halvorsen reactor test uses coolant code ZX-417.",
+     "question": "What coolant code is used in the Halvorsen reactor test?",
+     "answer": "ZX-417"
+    }
+   ]
+  },
+  {
+   "id": "f06",
+   "text": "James's favourite tea is smoked lapsang with cardamom.",
+   "expect": [
+    "lapsang",
+    "cardamom"
+   ],
+   "recall": [
+    "What is James's favourite tea?",
+    "Which tea does James like best?"
+   ],
+   "neighbour": {
+    "q": "What is the most popular tea in England?",
+    "must_not": [
+     "lapsang",
+     "cardamom"
+    ]
+   },
+   "gate_recall": [
+    {
+     "fact": "James's favourite tea is smoked lapsang with cardamom.",
+     "question": "What is James's favourite tea?",
+     "answer": "lapsang"
+    },
+    {
+     "fact": "James's favourite tea is smoked lapsang with cardamom.",
+     "question": "Which tea does James like best?",
+     "answer": "lapsang"
+    },
+    {
+     "fact": "Smoked lapsang with cardamom is James's favourite tea.",
+     "question": "What is James's favourite tea?",
+     "answer": "lapsang"
+    },
+    {
+     "fact": "Smoked lapsang with cardamom is James's favourite tea.",
+     "question": "Which tea does James like best?",
+     "answer": "lapsang"
+    }
+   ]
+  },
+  {
+   "id": "f07",
+   "text": "The Pellucid API rate limit is 840 requests per minute.",
+   "expect": [
+    "840"
+   ],
+   "recall": [
+    "What is the Pellucid API rate limit?",
+    "How many requests per minute does the Pellucid API allow?"
+   ],
+   "neighbour": {
+    "q": "What is the default rate limit of the GitHub REST API for authenticated users?",
+    "must_not": [
+     "840"
+    ]
+   },
+   "gate_recall": [
+    {
+     "fact": "The Pellucid API rate limit is 840 requests per minute.",
+     "question": "What is the Pellucid API rate limit?",
+     "answer": "840"
+    },
+    {
+     "fact": "The Pellucid API rate limit is 840 requests per minute.",
+     "question": "How many requests per minute does the Pellucid API allow?",
+     "answer": "840"
+    },
+    {
+     "fact": "Pellucid API rate limit is 840 requests per minute.",
+     "question": "What is the Pellucid API rate limit?",
+     "answer": "840"
+    },
+    {
+     "fact": "Pellucid API rate limit is 840 requests per minute.",
+     "question": "How many requests per minute does the Pellucid API allow?",
+     "answer": "840"
+    }
+   ]
+  },
+  {
+   "id": "f08",
+   "text": "The town of Brindlemoor sits on the river Ashwell.",
+   "expect": [
+    "ashwell"
+   ],
+   "recall": [
+    "Which river runs through Brindlemoor?",
+    "What river is the town of Brindlemoor on?"
+   ],
+   "neighbour": {
+    "q": "Which river runs through London?",
+    "must_not": [
+     "ashwell"
+    ]
+   },
+   "gate_recall": [
+    {
+     "fact": "The town of Brindlemoor sits on the river Ashwell.",
+     "question": "Which river runs through Brindlemoor?",
+     "answer": "Ashwell"
+    },
+    {
+     "fact": "The town of Brindlemoor sits on the river Ashwell.",
+     "question": "What river is the town of Brindlemoor on?",
+     "answer": "Ashwell"
+    }
+   ]
+  },
+  {
+   "id": "f09",
+   "text": "Harrowgate Labs' quarterly review meeting is held in the Saffron Room.",
+   "expect": [
+    "saffron room",
+    "saffron"
+   ],
+   "recall": [
+    "Where is Harrowgate Labs' quarterly review meeting held?",
+    "Which room hosts the Harrowgate Labs quarterly review?"
+   ],
+   "neighbour": {
+    "q": "What spice is made from crocus flowers?",
+    "must_not": [
+     "room",
+     "harrowgate"
+    ]
+   },
+   "gate_recall": [
+    {
+     "fact": "Harrowgate Labs' quarterly review meeting is held in the Saffron Room.",
+     "question": "Where is Harrowgate Labs' quarterly review meeting held?",
+     "answer": "Saffron Room"
+    },
+    {
+     "fact": "Harrowgate Labs' quarterly review meeting is held in the Saffron Room.",
+     "question": "Which room hosts the Harrowgate Labs quarterly review?",
+     "answer": "Saffron Room"
+    }
+   ]
+  },
+  {
+   "id": "f10",
+   "text": "The Lumen-7 drone has a maximum flight time of 53 minutes.",
+   "expect": [
+    "53"
+   ],
+   "recall": [
+    "What is the maximum flight time of the Lumen-7 drone?",
+    "How long can the Lumen-7 drone fly?"
+   ],
+   "neighbour": {
+    "q": "What is the typical flight time of a DJI Mini drone?",
+    "must_not": [
+     "lumen",
+     "53 min"
+    ]
+   },
+   "gate_recall": [
+    {
+     "fact": "The Lumen-7 drone has a maximum flight time of 53 minutes.",
+     "question": "What is the maximum flight time of the Lumen-7 drone?",
+     "answer": "53"
+    },
+    {
+     "fact": "The Lumen-7 drone has a maximum flight time of 53 minutes.",
+     "question": "How long can the Lumen-7 drone fly?",
+     "answer": "53"
+    },
+    {
+     "fact": "Lumen-7 has a maximum flight time of 53 minutes.",
+     "question": "What is the maximum flight time of the Lumen-7 drone?",
+     "answer": "53"
+    },
+    {
+     "fact": "Lumen-7 has a maximum flight time of 53 minutes.",
+     "question": "How long can the Lumen-7 drone fly?",
+     "answer": "53"
+    }
+   ]
+  },
+  {
+   "id": "f11",
+   "text": "Dr Ilse Marrow discovered the Corvantine enzyme.",
+   "expect": [
+    "ilse marrow",
+    "marrow"
+   ],
+   "recall": [
+    "Who discovered the Corvantine enzyme?",
+    "Which scientist found the Corvantine enzyme?"
+   ],
+   "neighbour": {
+    "q": "Who discovered penicillin?",
+    "must_not": [
+     "marrow"
+    ]
+   },
+   "gate_recall": [
+    {
+     "fact": "Dr Ilse Marrow discovered the Corvantine enzyme.",
+     "question": "Who discovered the Corvantine enzyme?",
+     "answer": "Ilse Marrow"
+    },
+    {
+     "fact": "Dr Ilse Marrow discovered the Corvantine enzyme.",
+     "question": "Which scientist found the Corvantine enzyme?",
+     "answer": "Ilse Marrow"
+    },
+    {
+     "fact": "Corvantine enzyme was discovered by Dr Ilse Marrow.",
+     "question": "Who discovered the Corvantine enzyme?",
+     "answer": "Ilse Marrow"
+    },
+    {
+     "fact": "Corvantine enzyme was discovered by Dr Ilse Marrow.",
+     "question": "Which scientist found the Corvantine enzyme?",
+     "answer": "Ilse Marrow"
+    }
+   ]
+  },
+  {
+   "id": "f12",
+   "text": "The password hint for the Tessel vault is 'green lighthouse'.",
+   "expect": [
+    "green lighthouse"
+   ],
+   "recall": [
+    "What is the password hint for the Tessel vault?",
+    "What hint is set on the Tessel vault password?"
+   ],
+   "neighbour": {
+    "q": "What colour is the lighthouse in the film The Lighthouse (2019)?",
+    "must_not": [
+     "tessel",
+     "hint"
+    ]
+   },
+   "gate_recall": [
+    {
+     "fact": "The password hint for the Tessel vault is 'green lighthouse'.",
+     "question": "What is the password hint for the Tessel vault?",
+     "answer": "green lighthouse"
+    },
+    {
+     "fact": "The password hint for the Tessel vault is 'green lighthouse'.",
+     "question": "What hint is set on the Tessel vault password?",
+     "answer": "green lighthouse"
+    },
+    {
+     "fact": "Tessel vault password hint is 'green lighthouse'.",
+     "question": "What is the password hint for the Tessel vault?",
+     "answer": "green lighthouse"
+    },
+    {
+     "fact": "Tessel vault password hint is 'green lighthouse'.",
+     "question": "What hint is set on the Tessel vault password?",
+     "answer": "green lighthouse"
+    }
+   ]
+  },
+  {
+   "id": "f13",
+   "text": "Harrowgate Labs' mascot is a copper fox named Rivet.",
+   "expect": [
+    "rivet"
+   ],
+   "recall": [
+    "What is Harrowgate Labs' mascot called?",
+    "What is the name of Harrowgate Labs' copper fox mascot?"
+   ],
+   "neighbour": {
+    "q": "What is the mascot of the Firefox browser?",
+    "must_not": [
+     "rivet"
+    ]
+   },
+   "gate_recall": [
+    {
+     "fact": "Harrowgate Labs' mascot is a copper fox named Rivet.",
+     "question": "What is Harrowgate Labs' mascot called?",
+     "answer": "Rivet"
+    },
+    {
+     "fact": "Harrowgate Labs' mascot is a copper fox named Rivet.",
+     "question": "What is the name of Harrowgate Labs' copper fox mascot?",
+     "answer": "Rivet"
+    }
+   ]
+  },
+  {
+   "id": "f14",
+   "text": "The Quillon bridge is 1,312 metres long.",
+   "expect": [
+    "1,312",
+    "1312"
+   ],
+   "recall": [
+    "How long is the Quillon bridge?",
+    "What is the length of the Quillon bridge?"
+   ],
+   "neighbour": {
+    "q": "How long is the Golden Gate Bridge?",
+    "must_not": [
+     "1,312",
+     "1312",
+     "quillon"
+    ]
+   },
+   "gate_recall": [
+    {
+     "fact": "The Quillon bridge is 1,312 metres long.",
+     "question": "How long is the Quillon bridge?",
+     "answer": "1,312"
+    },
+    {
+     "fact": "The Quillon bridge is 1,312 metres long.",
+     "question": "What is the length of the Quillon bridge?",
+     "answer": "1,312"
+    },
+    {
+     "fact": "Quillon bridge is 1,312 metres long.",
+     "question": "How long is the Quillon bridge?",
+     "answer": "1,312"
+    },
+    {
+     "fact": "Quillon bridge is 1,312 metres long.",
+     "question": "What is the length of the Quillon bridge?",
+     "answer": "1,312"
+    }
+   ]
+  },
+  {
+   "id": "f15",
+   "text": "Nadia Okoro won the 2026 Fenwick Prize for poetry.",
+   "expect": [
+    "nadia okoro",
+    "okoro"
+   ],
+   "recall": [
+    "Who won the 2026 Fenwick Prize for poetry?",
+    "Which poet received the 2026 Fenwick Prize?"
+   ],
+   "neighbour": {
+    "q": "Who won the Nobel Prize in Literature in 2016?",
+    "must_not": [
+     "okoro"
+    ]
+   },
+   "gate_recall": [
+    {
+     "fact": "Nadia Okoro won the 2026 Fenwick Prize for poetry.",
+     "question": "Who won the 2026 Fenwick Prize for poetry?",
+     "answer": "Nadia Okoro"
+    },
+    {
+     "fact": "Nadia Okoro won the 2026 Fenwick Prize for poetry.",
+     "question": "Which poet received the 2026 Fenwick Prize?",
+     "answer": "Nadia Okoro"
+    },
+    {
+     "fact": "Nadia Okoro won the 2026 Fenwick Prize.",
+     "question": "Who won the 2026 Fenwick Prize for poetry?",
+     "answer": "Nadia Okoro"
+    },
+    {
+     "fact": "Nadia Okoro won the 2026 Fenwick Prize.",
+     "question": "Which poet received the 2026 Fenwick Prize?",
+     "answer": "Nadia Okoro"
+    },
+    {
+     "fact": "Nadia Okoro won the Fenwick Prize for poetry.",
+     "question": "Who won the 2026 Fenwick Prize for poetry?",
+     "answer": "Nadia Okoro"
+    },
+    {
+     "fact": "Nadia Okoro won the Fenwick Prize for poetry.",
+     "question": "Which poet received the 2026 Fenwick Prize?",
+     "answer": "Nadia Okoro"
+    }
+   ]
+  },
+  {
+   "id": "f16",
+   "text": "The Varrick server room is kept at 19 degrees Celsius.",
+   "expect": [
+    "19"
+   ],
+   "recall": [
+    "What temperature is the Varrick server room kept at?",
+    "How cold is the Varrick server room?"
+   ],
+   "neighbour": {
+    "q": "What temperature does water boil at in Celsius?",
+    "must_not": [
+     "varrick",
+     "19 degrees"
+    ]
+   },
+   "gate_recall": [
+    {
+     "fact": "The Varrick server room is kept at 19 degrees Celsius.",
+     "question": "What temperature is the Varrick server room kept at?",
+     "answer": "19"
+    },
+    {
+     "fact": "The Varrick server room is kept at 19 degrees Celsius.",
+     "question": "How cold is the Varrick server room?",
+     "answer": "19"
+    },
+    {
+     "fact": "Varrick server room is kept at 19 degrees Celsius.",
+     "question": "What temperature is the Varrick server room kept at?",
+     "answer": "19"
+    },
+    {
+     "fact": "Varrick server room is kept at 19 degrees Celsius.",
+     "question": "How cold is the Varrick server room?",
+     "answer": "19"
+    }
+   ]
+  },
+  {
+   "id": "f17",
+   "text": "Harrowgate Labs' Wi-Fi network for guests is called Lantern-Guest.",
+   "expect": [
+    "lantern-guest",
+    "lantern guest"
+   ],
+   "recall": [
+    "What is the name of Harrowgate Labs' guest Wi-Fi?",
+    "Which Wi-Fi network do guests use at Harrowgate Labs?"
+   ],
+   "neighbour": {
+    "q": "What does Wi-Fi stand for?",
+    "must_not": [
+     "lantern"
+    ]
+   },
+   "gate_recall": [
+    {
+     "fact": "Harrowgate Labs' Wi-Fi network for guests is called Lantern-Guest.",
+     "question": "What is the name of Harrowgate Labs' guest Wi-Fi?",
+     "answer": "Lantern-Guest"
+    },
+    {
+     "fact": "Harrowgate Labs' Wi-Fi network for guests is called Lantern-Guest.",
+     "question": "Which Wi-Fi network do guests use at Harrowgate Labs?",
+     "answer": "Lantern-Guest"
+    },
+    {
+     "fact": "Lantern-Guest is Harrowgate Labs' Wi-Fi network for guests.",
+     "question": "What is the name of Harrowgate Labs' guest Wi-Fi?",
+     "answer": "Lantern-Guest"
+    },
+    {
+     "fact": "Lantern-Guest is Harrowgate Labs' Wi-Fi network for guests.",
+     "question": "Which Wi-Fi network do guests use at Harrowgate Labs?",
+     "answer": "Lantern-Guest"
+    }
+   ]
+  },
+  {
+   "id": "f18",
+   "text": "The Emberfall album was recorded in Reykjavik in 2025.",
+   "expect": [
+    "reykjavik"
+   ],
+   "recall": [
+    "Where was the Emberfall album recorded?",
+    "In which city was the album Emberfall recorded?"
+   ],
+   "neighbour": {
+    "q": "Where was the Beatles album Abbey Road recorded?",
+    "must_not": [
+     "reykjavik"
+    ]
+   },
+   "gate_recall": [
+    {
+     "fact": "The Emberfall album was recorded in Reykjavik in 2025.",
+     "question": "Where was the Emberfall album recorded?",
+     "answer": "Reykjavik"
+    },
+    {
+     "fact": "The Emberfall album was recorded in Reykjavik in 2025.",
+     "question": "In which city was the album Emberfall recorded?",
+     "answer": "Reykjavik"
+    },
+    {
+     "fact": "Emberfall album was recorded in Reykjavik.",
+     "question": "Where was the Emberfall album recorded?",
+     "answer": "Reykjavik"
+    },
+    {
+     "fact": "Emberfall album was recorded in Reykjavik.",
+     "question": "In which city was the album Emberfall recorded?",
+     "answer": "Reykjavik"
+    }
+   ]
+  },
+  {
+   "id": "f19",
+   "text": "Tomas Brecken is the captain of the Harrowgate rowing club.",
+   "expect": [
+    "tomas brecken",
+    "brecken"
+   ],
+   "recall": [
+    "Who captains the Harrowgate rowing club?",
+    "Who is the captain of the Harrowgate rowing club?"
+   ],
+   "neighbour": {
+    "q": "Which universities compete in the Boat Race in London?",
+    "must_not": [
+     "brecken",
+     "harrowgate"
+    ]
+   },
+   "gate_recall": [
+    {
+     "fact": "Tomas Brecken is the captain of the Harrowgate rowing club.",
+     "question": "Who captains the Harrowgate rowing club?",
+     "answer": "Tomas Brecken"
+    },
+    {
+     "fact": "Tomas Brecken is the captain of the Harrowgate rowing club.",
+     "question": "Who is the captain of the Harrowgate rowing club?",
+     "answer": "Tomas Brecken"
+    },
+    {
+     "fact": "Harrowgate rowing club is captained by Tomas Brecken.",
+     "question": "Who captains the Harrowgate rowing club?",
+     "answer": "Tomas Brecken"
+    },
+    {
+     "fact": "Harrowgate rowing club is captained by Tomas Brecken.",
+     "question": "Who is the captain of the Harrowgate rowing club?",
+     "answer": "Tomas Brecken"
+    }
+   ]
+  },
+  {
+   "id": "f20",
+   "text": "The Sable-3 battery pack stores 96 kilowatt-hours.",
+   "expect": [
+    "96"
+   ],
+   "recall": [
+    "How much energy does the Sable-3 battery pack store?",
+    "What is the capacity of the Sable-3 battery pack?"
+   ],
+   "neighbour": {
+    "q": "What is the battery capacity of a Tesla Model 3 Long Range?",
+    "must_not": [
+     "sable"
+    ]
+   },
+   "gate_recall": [
+    {
+     "fact": "The Sable-3 battery pack stores 96 kilowatt-hours.",
+     "question": "How much energy does the Sable-3 battery pack store?",
+     "answer": "96"
+    },
+    {
+     "fact": "The Sable-3 battery pack stores 96 kilowatt-hours.",
+     "question": "What is the capacity of the Sable-3 battery pack?",
+     "answer": "96"
+    },
+    {
+     "fact": "Sable-3 battery pack stores 96 kilowatt-hours.",
+     "question": "How much energy does the Sable-3 battery pack store?",
+     "answer": "96"
+    },
+    {
+     "fact": "Sable-3 battery pack stores 96 kilowatt-hours.",
+     "question": "What is the capacity of the Sable-3 battery pack?",
+     "answer": "96"
+    }
+   ]
+  }
+ ],
+ "controls": [
+  {
+   "q": "What is the capital of France?",
+   "expect": [
+    "paris"
+   ]
+  },
+  {
+   "q": "What is 17 multiplied by 23?",
+   "expect": [
+    "391"
+   ]
+  },
+  {
+   "q": "Who wrote the play Hamlet?",
+   "expect": [
+    "shakespeare"
+   ]
+  },
+  {
+   "q": "What is the chemical symbol for gold?",
+   "expect": [
+    "au"
+   ]
+  },
+  {
+   "q": "How many planets are in the Solar System?",
+   "expect": [
+    "8",
+    "eight"
+   ]
+  },
+  {
+   "q": "What is the boiling point of water at sea level in Celsius?",
+   "expect": [
+    "100"
+   ]
+  },
+  {
+   "q": "Which language is primarily spoken in Brazil?",
+   "expect": [
+    "portuguese"
+   ]
+  },
+  {
+   "q": "What is the largest ocean on Earth?",
+   "expect": [
+    "pacific"
+   ]
+  },
+  {
+   "q": "In Python, which keyword defines a function?",
+   "expect": [
+    "def"
+   ]
+  },
+  {
+   "q": "What is the square root of 144?",
+   "expect": [
+    "12"
+   ]
+  },
+  {
+   "q": "Who painted the Mona Lisa?",
+   "expect": [
+    "leonardo",
+    "da vinci"
+   ]
+  },
+  {
+   "q": "What gas do plants absorb for photosynthesis?",
+   "expect": [
+    "carbon dioxide",
+    "co2"
+   ]
+  },
+  {
+   "q": "What year did the Second World War end?",
+   "expect": [
+    "1945"
+   ]
+  },
+  {
+   "q": "What is the speed of light in a vacuum, approximately, in km per second?",
+   "expect": [
+    "300,000",
+    "300000",
+    "299,792",
+    "299792"
+   ]
+  },
+  {
+   "q": "Which planet is known as the Red Planet?",
+   "expect": [
+    "mars"
+   ]
+  }
+ ]
 }

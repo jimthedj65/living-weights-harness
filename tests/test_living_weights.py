@@ -105,9 +105,97 @@ class SummaryTests(unittest.TestCase):
         spec = {"general": [], "rules": [{"id": "r", "text": "Rule.", "recall": {"q": "R?", "expect": ["x"]},
                                           "problems": [{"q": "P?", "expect": ["echo: Rule. P?"]}]}]}
         with serving(FakeTensorFold) as url:
-            rows = lw_rules.probe(url, spec)
+            rows, aborted = lw_rules.probe(url, spec)
+        self.assertIsNone(aborted)
         self.assertEqual(lw_rules.summarise(rows), {"general": "0/0", "rule_recall": "0/1", "from_memory": "0/1",
                                                     "in_context": "1/1"})
+
+
+PRESSURE = b"the system is under critical memory pressure: the server takes no new requests until it eases"
+
+
+class PressuredTensorFold(FakeTensorFold):
+    """Refuses the first `refusals` chat requests with TensorFold's memory-pressure 503, then answers."""
+    refusals = 0
+    learn_stream = LEARN_STREAM
+
+    def do_POST(self):
+        if self.path == "/v1/slide/learn":
+            self.rfile.read(int(self.headers["Content-Length"]))
+            stream = PressuredTensorFold.learn_stream
+            if PressuredTensorFold.refusals > 0:
+                PressuredTensorFold.refusals -= 1
+                stream = (b'event: failed\ndata: {"message": "' + PRESSURE + b'; retry shortly"}\n\n'
+                          b"event: failed\ndata: [DONE]\n\n")
+            return self._reply(200, stream, "text/event-stream")
+        if PressuredTensorFold.refusals > 0:
+            self.rfile.read(int(self.headers["Content-Length"]))
+            PressuredTensorFold.refusals -= 1
+            return self._reply(503, PRESSURE)
+        super().do_POST()
+
+
+@contextlib.contextmanager
+def fast_retries(deadline=60.0):
+    with unittest.mock.patch.object(lw_client, "PRESSURE_WAIT_S", 0.0), \
+         unittest.mock.patch.object(lw_client, "PRESSURE_DEADLINE_S", deadline):
+        yield
+
+
+class PressureTests(unittest.TestCase):
+    def test_chat_retries_pressure_refusals_then_answers(self):
+        PressuredTensorFold.refusals = 2
+        with fast_retries(), serving(PressuredTensorFold) as url:
+            row = lw_client.answer_row(url, "Q?")
+        self.assertEqual((row["a"], row["status"], row["pressure_retries"]), ("echo: Q?", "completed", 2))
+
+    def test_pressure_that_does_not_ease_raises(self):
+        PressuredTensorFold.refusals = 10**6
+        with fast_retries(deadline=0.0), serving(PressuredTensorFold) as url:
+            with self.assertRaises(lw_client.ServerPressure):
+                lw_client.answer_row(url, "Q?")
+        PressuredTensorFold.refusals = 0
+
+    def test_other_http_errors_are_recorded_not_raised(self):
+        with unittest.mock.patch.object(lw_client, "post_json", side_effect=urllib.error.URLError("refused")):
+            row = lw_client.answer_row("http://127.0.0.1:1", "Q?")
+        self.assertEqual(row["status"], "error")
+
+    def test_learn_refused_before_work_is_retried(self):
+        PressuredTensorFold.refusals = 1
+        with fast_retries(), serving(PressuredTensorFold) as url:
+            events, retries = lw_client.learn_retrying(url, "T", echo=False)
+        self.assertEqual((retries, events[2]["data"]["recalled"]), (1, True))
+
+    def test_pressure_mid_lesson_is_not_retried(self):
+        PressuredTensorFold.refusals = 0
+        PressuredTensorFold.learn_stream = (b'event: fact\ndata: {"id": 1, "text": "T"}\n\n'
+                                            b'event: failed\ndata: {"message": "' + PRESSURE + b'"}\n\n'
+                                            b"event: failed\ndata: [DONE]\n\n")
+        try:
+            with fast_retries(), serving(PressuredTensorFold) as url:
+                with self.assertRaises(lw_client.ServerPressure) as cm:
+                    lw_client.learn_retrying(url, "T", echo=False)
+            self.assertEqual(cm.exception.events[0]["event"], "fact")
+        finally:
+            PressuredTensorFold.learn_stream = LEARN_STREAM
+
+    def test_probe_aborts_on_lasting_pressure_and_marks_the_rest(self):
+        spec = {"facts": [{"id": "f1", "recall": ["A?", "B?"], "expect": ["x"],
+                           "neighbour": {"q": "N?", "must_not": ["y"]}}], "controls": [{"q": "C?", "expect": ["C"]}]}
+        PressuredTensorFold.refusals = 10**6
+        with fast_retries(deadline=0.0), serving(PressuredTensorFold) as url:
+            rows, aborted = lw_facts.run_questions(url, spec)
+        PressuredTensorFold.refusals = 0
+        self.assertIn("memory pressure", aborted)
+        self.assertEqual(lw_client.completion(rows)["completed"], "0/4")
+        self.assertEqual({r["status"] for r in rows}, {"not_reached"})
+
+    def test_completion_counts_per_kind(self):
+        rows = [{"kind": "recall", "status": "completed", "pressure_retries": 1}, {"kind": "recall", "status": "error"},
+                {"kind": "control"}]
+        self.assertEqual(lw_client.completion(rows), {"completed": "2/3", "all_completed": False, "pressure_retries": 1,
+                                                      "by_kind": {"recall": "1/2", "control": "1/1"}})
 
 
 class ConsoleTests(unittest.TestCase):

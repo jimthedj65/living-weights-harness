@@ -37,6 +37,10 @@ python3 lw_facts.py learn    --url http://127.0.0.1:8080       # --only f14,f18 
 python3 lw_facts.py probe    --url http://127.0.0.1:8080       # again after a restart: --label after-restart
 ```
 
+Each entry in `facts.json` also carries `gate_recall` (the recall questions keyed to the source sentence and the
+extracted pieces) so `lw_facts.py learn` sends supplied recall wordings when the server runs with
+`--slide-drift-gate`. Any extracted piece that does not match a supplied entry is logged as `gate_unkeyed`.
+
 ## General knowledge and rules (`lw_rules.py`, `rules.json`)
 
 60 general-knowledge questions, and four fictional rules (a fee, a pay rate, a made-up unit, a replacement interval)
@@ -62,6 +66,32 @@ python3 lw_tokens.py capture --url http://127.0.0.1:8081 --label untaught
 python3 lw_tokens.py capture --url http://127.0.0.1:8080 --tokenize-url http://127.0.0.1:8081 --label taught
 python3 lw_tokens.py compare --ref results/tokens-A.json --test results/tokens-B.json
 ```
+
+### Completion and memory-pressure handling
+
+Every capture, probe and learn result records `completion` (completed `N/total`, per kind, and pressure retries) so
+runs remain directly comparable. `lw_client.py` retries host memory-pressure refusals (HTTP 503 on chat, or a learn
+stream refused before any work) every `LW_PRESSURE_WAIT_S` (default 30 s) up to `LW_PRESSURE_DEADLINE_S` (default
+1800 s). Persistent pressure or mid-lesson pressure aborts and saves partial results with exit code `4`; other
+incomplete runs exit `3`. `lw_tokens.py compare` compares only rows complete on both sides.
+
+## Full panel runner (`run_panel.sh`, `panel.env.example`)
+
+Runs the complete 155-question protocol end to end: copies the source checkpoint, verifies SHA-256 against the
+untouched model, starts both untaught and taught servers in tmux, captures before/after/restart token panels and
+fact/rules probes, and stops both servers on exit or failure. Nothing machine-specific is hardcoded.
+
+```sh
+cp panel.env.example panel.env
+# edit paths, ports, RUN_NAME and optional DRIFT_GATE / TAUGHT_ENV
+./run_panel.sh panel.env --check
+./run_panel.sh panel.env
+```
+
+Requires `zsh`, `tmux`, `rsync`, `curl` and `shasum`. On macOS, preflight also checks host memory pressure and
+`MIN_FREE_PCT` (default 70%) before loading two model copies. From TensorFold 1.3.6, `--slide` defaults to folded
+memory; set `TAUGHT_ENV="TF_SLIDE_LEGACY=1"` with `DRIFT_GATE=1` to measure the pocket learner and drift gate, or
+`TAUGHT_ENV="TF_SLIDE_AUTO=0"` with `DRIFT_GATE=0` to measure folded memory without auto-learning the panel prompts.
 
 ## Console (`console.py`)
 
