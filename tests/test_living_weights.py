@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import console
 import lw_client
 import lw_facts
+import lw_kv_compare
 import lw_rules
 
 LEARN_STREAM = (b"event: fact\ndata: {\"id\": 1, \"text\": \"T\"}\n\nevent: learning\ndata: {\"id\": 1}\n\n"
@@ -79,6 +80,17 @@ class ClientTests(unittest.TestCase):
         self.assertFalse(lw_client.hit("150", ["5"]))
         self.assertTrue(lw_client.hit("5", ["5"]))
         self.assertTrue(lw_client.hit("60 / 12 = 5 Zelkors.", ["5 zelkor"]))
+
+    def test_hit_avoids_word_suffix_false_positives_and_normalises_unicode_space(self):
+        self.assertFalse(lw_client.hit("78 kWh usable capacity", ["sable"]))
+        self.assertTrue(lw_client.hit("The Sable-3 pack", ["sable"]))
+        self.assertTrue(lw_client.hit("One Zelkor is 12\u202fmetres long.", ["12 met"]))
+
+    def test_kv_compare_runs_against_fake_server(self):
+        qs = [("recall", "f1", "Q?", ["echo: Q?"], "ok")]
+        with serving(FakeTensorFold) as url:
+            res = lw_kv_compare.run_phase("test", url, "fake", qs, "sys", 64, 10)
+        self.assertEqual(res["summary"]["by_kind"]["recall"]["score"], "1/1")
 
     def test_learn_sends_text_and_source(self):
         FakeTensorFold.bodies.clear()

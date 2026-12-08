@@ -93,6 +93,18 @@ Requires `zsh`, `tmux`, `rsync`, `curl` and `shasum`. On macOS, preflight also c
 memory; set `TAUGHT_ENV="TF_SLIDE_LEGACY=1"` with `DRIFT_GATE=1` to measure the pocket learner and drift gate, or
 `TAUGHT_ENV="TF_SLIDE_AUTO=0"` with `DRIFT_GATE=0` to measure folded memory without auto-learning the panel prompts.
 
+## KV-cache in-context comparison (`lw_kv_compare.py`)
+
+Measures the same 155-question `facts.json` + `rules.json` panels against any OpenAI-compatible server (for example
+`llama-server` with RAM/NVMe/Optane KV caching, or an untaught TensorFold server) in three phases: cold baseline,
+20 fictional facts cached in a shared system prompt (`kv-facts`), and 4 fictional rules cached in a shared system
+prompt (`kv-rules`). Records scores, prompt cache hits (`cache_n`), prompt ms, and decode speed alongside answers.
+
+```sh
+TENSORFOLD_API_KEY="$KEY" python3 lw_kv_compare.py \
+  --url http://127.0.0.1:8080 --model your-model --out results/kv-compare.json --max-tokens 1024
+```
+
 ## Console (`console.py`)
 
 ```sh

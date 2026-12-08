@@ -110,13 +110,14 @@ def completion(rows):
 
 
 def hit(answer, needles):
-    """True when any needle appears in the answer, ignoring case; numbers match whole ("5 hours" misses "7.5 hours")."""
-    return any(re.search(_bounded(n), answer, re.IGNORECASE) for n in needles)
+    """True when any needle appears in the answer, ignoring case and Unicode spacing; numbers and word starts match whole."""
+    norm = re.sub(r"\s+", " ", answer)
+    return any(re.search(_bounded(n), norm, re.IGNORECASE) for n in needles)
 
 
 def _bounded(needle):
-    """Regex for a needle whose leading or trailing number may not be part of a longer number."""
-    head = r"(?<![\d.,])" if needle[:1].isdigit() else ""
+    """Regex for a needle whose leading letter/digit or trailing digit may not be glued to a longer word/number."""
+    head = r"(?<![\d.,])" if needle[:1].isdigit() else (r"(?<![A-Za-z])" if needle[:1].isalpha() else "")
     tail = r"(?!\d|[.,]\d)" if needle[-1:].isdigit() else ""
     return head + re.escape(needle) + tail
 
