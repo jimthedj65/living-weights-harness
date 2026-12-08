@@ -1,6 +1,6 @@
 # TensorFold: independent checks of the published binaries, and which AI agents appear in its history
 
-Checks run 6 to 8 December 2026 against a mirror of `ashhart/TensorFold` taken on 6 December 2026.
+Checks run 6 to 8 December 2026 against a mirror of `ashhart/TensorFold` taken on 6 December 2026. Follow-up checks on the remaining release files are in [FORENSIC-TRAIL.md](FORENSIC-TRAIL.md).
 
 This is offered as information, not as a position on the dispute around the project. It reports what was checked, what was found and what was not checked.
 
@@ -8,10 +8,13 @@ This is offered as information, not as a position on the dispute around the proj
 
 - **Binaries match source (1.3.10):** rebuilding release 1.3.10 from the public source reproduces the published macOS arm64, Linux aarch64 and Linux x86_64 binaries. All code and data sections are byte-identical. The few bytes that differ are build IDs, signatures, version stamps and compiler-generated symbol names.
 - **CUDA kernels match source (1.3.10):** all 179 compiled GPU kernel images embedded in the Linux binaries were recompiled from source. 175 are byte-identical; the other 4 differ only in symbol names, with identical machine code.
+- **Windows build matches source (1.3.10):** the rebuilt Windows Vulkan zip is bit-identical to the published one, and its 28 GPU shaders match the source apart from a one-byte compiler version stamp.
+- **A second version matches (1.2.9, macOS):** same result pattern as 1.3.10.
+- **One file is not reproduced:** the standalone `mlx_tf` macOS binary for 1.3.10 is close to a source build but does not match it, and the release process packages it as a prebuilt input. It is unverified.
 - **Release downloads are intact:** every published checksum file in the release history matches its download (134 of 134).
 - **AI agents are named in the history:** about 560 commits carry an AI co-author line, from 47 authors. Almost all are from outside contributors. The maintainer's own commits rarely name a tool.
 
-No hidden code was found in the binaries checked. That finding is limited to the files and version listed here; see "Not covered".
+No hidden code was found in the binaries that were reproduced. That finding is limited to the files and versions listed here; see "Not covered".
 
 ## 1. Mirror and release archive
 
@@ -95,9 +98,10 @@ Latest run (1.2.9, drift gate on):
 
 ## Not covered
 
-- **Other 1.3.10 files:** the Windows Vulkan zip, the `mlx_tf` macOS archive, the `tensorfold-engine` Metal archive and the desktop app were not rebuilt.
-- **Other versions:** only 1.3.10 was rebuilt. No other release is verified.
-- **The source itself:** a binary that matches its source hides nothing beyond that source. The source has not been audited line by line.
-- **Install path:** the Homebrew formula installs the prebuilt binary. The binaries are ad-hoc signed and do not record the commit they were built from.
+- **`mlx_tf` 1.3.10:** not reproduced from source; unverified. Details in [FORENSIC-TRAIL.md](FORENSIC-TRAIL.md).
+- **Desktop app:** signature and bundled engine were checked; the app's own code was not rebuilt.
+- **Other versions:** 1.3.10 (all platforms) and 1.2.9 (macOS) were rebuilt, out of 74 releases.
+- **The source itself:** a binary that matches its source hides nothing beyond that source. The source has not been audited line by line; only its outbound network destinations were listed.
+- **Install path:** the Homebrew formula installs the prebuilt binary, and was confirmed to point at the verified archive. The binaries are ad-hoc signed and do not record the commit they were built from.
 - **People, accounts and money:** nothing here addresses who is behind the project, the social media accounts, or donations.
 - **Independence:** one rebuild, by one person, on one machine. A second independent rebuild would strengthen it.

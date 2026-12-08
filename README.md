@@ -121,6 +121,7 @@ named in the commit history. Facts only; no position on the project or the peopl
 
 - [`provenance/REPORT.md`](provenance/REPORT.md): summary of what was checked, what was found and what was not checked.
 - [`provenance/BUILD-VERIFICATION-1.3.10.md`](provenance/BUILD-VERIFICATION-1.3.10.md): rebuild steps, toolchain versions and hashes.
+- [`provenance/FORENSIC-TRAIL.md`](provenance/FORENSIC-TRAIL.md): follow-up checks on the Windows, MLX and desktop app files, the Homebrew install path, a second version (1.2.9) and the binaries' network destinations.
 - [`provenance/rebuilt-fatbins-1.3.10.sha256`](provenance/rebuilt-fatbins-1.3.10.sha256): hashes of the 179 recompiled CUDA kernel images.
 
 ## Licence
