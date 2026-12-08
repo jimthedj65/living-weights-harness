@@ -114,6 +114,15 @@ The page loads marked, DOMPurify and mermaid from cdn.jsdelivr.net; without them
 
 `python3 -m unittest discover -s tests -t .` from the repository root runs against a fake server; no model is needed.
 
+## Provenance checks (`provenance/`)
+
+Independent checks of the published TensorFold 1.3.10 binaries against the public source, and a count of the AI agents
+named in the commit history. Facts only; no position on the project or the people behind it.
+
+- [`provenance/REPORT.md`](provenance/REPORT.md): summary of what was checked, what was found and what was not checked.
+- [`provenance/BUILD-VERIFICATION-1.3.10.md`](provenance/BUILD-VERIFICATION-1.3.10.md): rebuild steps, toolchain versions and hashes.
+- [`provenance/rebuilt-fatbins-1.3.10.sha256`](provenance/rebuilt-fatbins-1.3.10.sha256): hashes of the 179 recompiled CUDA kernel images.
+
 ## Licence
 
 Apache-2.0, the same as TensorFold. Not affiliated with or endorsed by the TensorFold project.
